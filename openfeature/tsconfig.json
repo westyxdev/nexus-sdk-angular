@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "lib": ["ES2022", "DOM"],
+    "skipLibCheck": true,
+    // Not ours: tsup's declaration build injects `baseUrl` into the compiler
+    // options it hands to TypeScript, and 6.0 rejects it as deprecated. It stops
+    // functioning in TypeScript 7.0, which tsup has to fix before that upgrade.
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["src", "tsup.config.ts", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist", "src/**/*.real-client.test.ts"]
+}

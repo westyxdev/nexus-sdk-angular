@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out-tsc/
+*.tgz
+.npmrc
+coverage/
+.angular/cache
+.work

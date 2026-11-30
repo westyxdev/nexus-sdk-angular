@@ -1,0 +1,7 @@
+{
+  // The build config plus the test that runs the bridge against the real client in ../src.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "rootDir": "..", "noEmit": true },
+  "include": ["src", "tsup.config.ts", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}
