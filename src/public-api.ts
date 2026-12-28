@@ -28,6 +28,7 @@ export type {
   ConfigEntry,
   FlagEntry,
   NexusChangeListener,
+  NexusConnectionState,
   NexusHaltReason,
   NexusLogFields,
   NexusLogger,

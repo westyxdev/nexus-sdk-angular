@@ -15,7 +15,7 @@ with [Getting started](https://docs.westyx.dev/sdks/angular/getting-started).
 | `@westyx-nexus/openfeature-provider-angular` | The OpenFeature provider for `@openfeature/web-sdk` / `@openfeature/angular-sdk` |
 
 Both require **Angular 20 or newer** (tested on 20, 21 and 22) and share one version number.
-Latest release: **v0.21.2**.
+Latest release: **v0.23.0**.
 
 ## Install
 
@@ -71,14 +71,15 @@ keyless local development with `westyx dev run`, error handling and OpenFeature 
   zoneless apps); no timers or streams open on the server during SSR.
 - **No RxJS in the primary entry point.** `rxjs` is an optional peer dependency used only if you
   import `evaluateABStream` from `@westyx-nexus/sdk-angular/rxjs`.
-- **Status signals.** `getDegradedSignal()`, `getHaltReasonSignal()`, `getSyncErrorsSignal()` and
-  `getStreamConnectedSignal()` expose live health and stream state.
+- **Status signals.** `getDegradedSignal()`, `getHaltReasonSignal()`, `getSyncErrorsSignal()`,
+  `getLastSyncErrorSignal()`, `getConnectionStateSignal()` and `getStreamConnectedSignal()` expose
+  live health, transport errors and stream state.
 - **Config values are deeply frozen.** Copy an object or array from `getConfig` / `getConfigSignal`
   before mutating it.
 - **`http:` only on loopback.** Remote `baseUrl` values must use `https:`; keyless local
   development (`provideNexus({})`) works only on loopback origins in dev mode.
 - **OpenFeature.** `@westyx-nexus/openfeature-provider-angular` requires
-  `@westyx-nexus/sdk-angular >=0.21.2` and `@openfeature/web-sdk ^1.10.0` as peer dependencies.
+  `@westyx-nexus/sdk-angular >=0.23.0` and `@openfeature/web-sdk ^1.10.0` as peer dependencies.
 
 ## Version history
 

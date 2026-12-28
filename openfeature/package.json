@@ -1,6 +1,6 @@
 {
   "name": "@westyx-nexus/openfeature-provider-angular",
-  "version": "0.21.2",
+  "version": "0.23.0",
   "description": "OpenFeature bridge provider for @westyx-nexus/sdk-angular",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -41,7 +41,7 @@
   "license": "MIT",
   "peerDependencies": {
     "@openfeature/web-sdk": "^1.10.0",
-    "@westyx-nexus/sdk-angular": ">=0.21.2"
+    "@westyx-nexus/sdk-angular": ">=0.23.0"
   },
   "sideEffects": false,
   "engines": {
