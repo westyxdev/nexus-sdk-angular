@@ -1,6 +1,6 @@
 {
   "name": "@westyx-nexus/sdk-angular",
-  "version": "0.21.2",
+  "version": "0.23.0",
   "description": "Official Angular SDK for the Westyx Nexus platform - configs and feature flags.",
   "keywords": [
     "westyx",

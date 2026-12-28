@@ -631,7 +631,71 @@ describe('degraded state signals', () => {
       client.getDegradedSignal();
       client.getHaltReasonSignal();
       client.getSyncErrorsSignal();
+      client.getLastSyncErrorSignal();
+      client.getConnectionStateSignal();
       expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('tracks lastSyncError and connectionState signals in zone and zoneless modes', async () => {
+    vi.useFakeTimers();
+    try {
+      let mode: 'ok' | 'err1' | 'err2' | '423' = 'ok';
+      mock = respondSyncOnly(() => {
+        if (mode === 'err1') return Promise.reject(new TypeError('offline 1'));
+        if (mode === 'err2') return Promise.reject(new TypeError('offline 2'));
+        if (mode === '423') {
+          return jsonResponse({ error: 'service_locked' }, 423);
+        }
+        return jsonResponse(syncBody());
+      });
+
+      const envs = zoned
+        ? [
+            { ngZone: newZone(), isBrowser: true },
+            { isBrowser: true },
+          ]
+        : [{ isBrowser: true }];
+
+      for (const env of envs) {
+        mode = 'ok';
+        const c = await NexusClient.create(testConfig, env);
+        try {
+          const errSig = c.getLastSyncErrorSignal();
+          const stateSig = c.getConnectionStateSignal();
+          const degradedSig = c.getDegradedSignal();
+
+          expect(stateSig()).toBe('online');
+          expect(errSig()).toBeNull();
+          expect(degradedSig()).toBe(false);
+
+          mode = 'err1';
+          await expect(c.sync()).rejects.toBeInstanceOf(TypeError);
+          expect(stateSig()).toBe('offline');
+          expect(degradedSig()).toBe(false);
+          expect(errSig()?.message).toBe('offline 1');
+
+          mode = 'err2';
+          await expect(c.sync()).rejects.toBeInstanceOf(TypeError);
+          expect(errSig()?.message).toBe('offline 2');
+
+          mode = '423';
+          await expect(c.sync()).rejects.toThrow();
+          expect(stateSig()).toBe('degraded');
+          expect(degradedSig()).toBe(true);
+          expect(errSig()).toBeNull();
+
+          mode = 'ok';
+          await c.sync();
+          expect(stateSig()).toBe('online');
+          expect(degradedSig()).toBe(false);
+          expect(errSig()).toBeNull();
+        } finally {
+          c.close();
+        }
+      }
     } finally {
       vi.useRealTimers();
     }

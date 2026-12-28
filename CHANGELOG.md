@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.23.0] - 2026-12-28
+
+Shared core `@westyx-nexus/sdk-internal` `0.25.0`. Both packages share the version (`@westyx-nexus/openfeature-provider-angular` requires `@westyx-nexus/sdk-angular` `>=0.23.0`).
+
+### Added
+- Transport sync error observability: `getLastSyncErrorSignal()`, `getConnectionStateSignal()`, and re-exported `NexusConnectionState` (`'online' | 'offline' | 'degraded'`). `degraded` remains strictly server-refusal-only.
+
+### Fixed
+- Transport and oversized-response sync failures now notify `subscribe()` listeners and hold background reads during retry backoff (`syncRetryAfter`) and the oversized-response window.
+
+## [0.22.0] - 2026-12-23
+
+Shared core `@westyx-nexus/sdk-internal` `0.24.0`.
+
+### Added
+- Keyless developer sessions accept the relative `/__westyx/api` endpoint, for `westyx dev run` against a `wxnet`-tunneled Nexus instance.
+
+## [0.21.3] - 2026-12-10
+
+### Changed
+- Publish to npmjs.com through OIDC Trusted Publishing; no runtime changes.
+
 ## [0.21.2] - 2026-11-30
 
 ### Changed

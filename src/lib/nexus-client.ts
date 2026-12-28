@@ -15,6 +15,7 @@ import {
   NexusCoreClient,
   hasBrowserGlobals,
   isDevSessionConfig,
+  type NexusConnectionState,
   type NexusCoreConfig,
   type NexusHaltReason,
   type NexusStreamState,
@@ -290,6 +291,27 @@ export class NexusClient extends NexusCoreClient {
     return computed(() => {
       this.revision();
       return this.syncErrors;
+    });
+  }
+
+  /**
+   * A `Signal` for the most recent transport, timeout, 5xx, oversized, or
+   * invalid-JSON sync error, or `null`.
+   */
+  getLastSyncErrorSignal(): Signal<Error | null> {
+    return computed(() => {
+      this.revision();
+      return this.lastSyncError;
+    });
+  }
+
+  /**
+   * A `Signal` for overall sync connectivity state (`'online' | 'offline' | 'degraded'`).
+   */
+  getConnectionStateSignal(): Signal<NexusConnectionState> {
+    return computed(() => {
+      this.revision();
+      return this.connectionState;
     });
   }
 
